@@ -38,13 +38,13 @@ It runs in any modern browser, needs nothing installed on the visitor's side, an
 
 <p align="center">
   <a href="https://smritis21.github.io/borrowed-voices/watch/">
-    <img src="docs/assets/media/pitch-poster.jpg" alt="Watch the 72-second narrated pitch: every sound can become an instrument" width="80%">
+    <img src="docs/assets/media/pitch-poster.jpg" alt="Watch the 45-second narrated pitch: every sound can become an instrument" width="80%">
   </a>
 </p>
 
-<p align="center"><a href="https://smritis21.github.io/borrowed-voices/watch/"><b>Watch the 72-second narrated pitch</b></a></p>
+<p align="center"><a href="https://smritis21.github.io/borrowed-voices/watch/"><b>Watch the 45-second narrated pitch</b></a></p>
 
-Eight narrated clips of under ten seconds each, with the real audio underneath: a blackbird and a pig remade by RAVE, two birds blended in latent space, a toothbrush turned into a shaker, and *A Day in the House*, the track built from remade everyday sounds.
+Six narrated clips of under ten seconds each: a blackbird and a pig remade by RAVE, two birds blended in latent space, and a toothbrush turned into a shaker. The narrator pauses whenever a sound plays.
 
 ## What it does
 
@@ -113,7 +113,7 @@ The melody's main contour survives; fine detail blurs. The wren's rapid, high no
 
 The rhythm of a pig's grunts survives; their texture is redrawn.
 
-2,000 sounds became **50 sample banks**, which we used to compose *A Day in the House* (116 BPM · 4:08) in Strudel.
+2,000 sounds became **50 sample banks** that can be live-coded into music with Strudel.
 
 <sub>RAVE v1 · ESC-50 · 50 categories × 40 · 1,600 train / 400 test</sub>
 

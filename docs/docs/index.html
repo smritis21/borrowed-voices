@@ -112,7 +112,7 @@ CUDA_VISIBLE_DEVICES=0 python -u train_rave.py \
   --configuration default --name esc50_everyday \
   --wav /path/to/esc50_48k/train --preprocessed /path/to/preprocessed \
   --batch 8 --warmup 300000 --max-steps 3000000 --val-every 1000</code></pre>
-    <p>The final model reached 1,661,600 steps and was exported at fidelity 0.99. To build the 50 sample banks used in <i>A Day in the House</i>, run <code>build_strudel_library.py</code> with that model over the prepared data.</p>
+    <p>The final model reached 1,661,600 steps and was exported at fidelity 0.99. To build the 50 sample banks used for live-coded music, run <code>build_strudel_library.py</code> with that model over the prepared data.</p>
     <h3>Birdsong</h3>
     <p>A RAVE v2 model trained on four species from BirdSet/Xeno-canto at 32 kHz, batch size 8, on an H100 GPU, and exported with <code>--no_pca</code>. Training and validation were split by source recording.</p>
     <div class="callout rose">Results are not guaranteed to be bit-identical: training seeds and the resumed data order were not fully recorded.</div>

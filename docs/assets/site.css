@@ -240,3 +240,9 @@ table.t td.n{font-family:var(--mono);font-size:14px}
 .hero-grid .badge{width:100%;height:auto;filter:drop-shadow(0 18px 34px rgba(110,47,23,.22));animation:bob 7s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
 @media (max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-grid .badge{width:220px;order:-1}}
+.clips.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:960px){.clips.c3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.clips.c3{grid-template-columns:1fr}}
+a.clip{text-decoration:none;color:inherit}
+.clip.try{border-color:var(--rose);background:linear-gradient(180deg,#fff,var(--rose-soft))}
+.clip.try .dur{background:var(--rose)}
