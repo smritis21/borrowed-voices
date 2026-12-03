@@ -7,10 +7,14 @@
   <img alt="Trained on ESC-50" src="https://img.shields.io/badge/trained%20on-ESC--50-9b2f4c?style=flat-square&labelColor=fbe9e2">
   <img alt="Server: FastAPI + TorchScript" src="https://img.shields.io/badge/server-FastAPI%20%2B%20TorchScript-1f6470?style=flat-square&labelColor=fbe9e2">
   <img alt="Live coding: Strudel" src="https://img.shields.io/badge/live%20coding-Strudel-1f6470?style=flat-square&labelColor=fbe9e2">
+  <a href="https://smritis21.github.io/borrowed-voices/"><img alt="Website: live" src="https://img.shields.io/badge/website-live-9b2f4c?style=flat-square&labelColor=fbe9e2"></a>
   <img alt="Licence: non-commercial" src="https://img.shields.io/badge/licence-non--commercial-6e2f17?style=flat-square&labelColor=fbe9e2">
 </p>
 
 <p align="center">
+  <a href="https://smritis21.github.io/borrowed-voices/"><b>Website</b></a> ·
+  <a href="https://smritis21.github.io/borrowed-voices/demo/"><b>Live demo</b></a> ·
+  <a href="#watch">Watch</a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#findings">Findings</a> ·
@@ -27,6 +31,20 @@
 **Borrowed Voices** is an interactive neural-audio installation. You give it a short everyday sound (a knock on the table, footsteps, typing, a clap) and a **RAVE** model trained on the **ESC-50** environmental-sound dataset rebuilds it in its own voice. The result drops straight into a **Strudel** live-coding editor, where it loops as a beat you can rewrite while it plays.
 
 It runs in any modern browser, needs nothing installed on the visitor's side, and works fully offline on a single laptop, so it is ready for an exhibition floor as well as the open web.
+
+**Try it now:** [https://smritis21.github.io/borrowed-voices/demo/](https://smritis21.github.io/borrowed-voices/demo/) · **Project website:** [https://smritis21.github.io/borrowed-voices/](https://smritis21.github.io/borrowed-voices/)
+
+## Watch
+
+<p align="center">
+  <a href="https://smritis21.github.io/borrowed-voices/watch/">
+    <img src="docs/assets/media/pitch-poster.jpg" alt="Watch the 67-second pitch: every sound can become an instrument" width="80%">
+  </a>
+</p>
+
+<p align="center"><a href="https://smritis21.github.io/borrowed-voices/watch/"><b>Watch the 67-second pitch</b></a></p>
+
+Eight clips of under ten seconds each, with the real audio: a blackbird and a pig remade by RAVE, two birds blended in latent space, a toothbrush turned into a shaker, and *A Day in the House*, the track built from remade everyday sounds.
 
 ## What it does
 
@@ -52,11 +70,11 @@ flowchart LR
     N -- "WAV result" --> C
 ```
 
-The page is one static HTML file, so it can be hosted anywhere (GitHub Pages works out of the box). The model runs in a small FastAPI server, either on your own laptop or on a hosted service such as a Hugging Face Space.
+The website is static HTML, so it can be hosted anywhere (GitHub Pages works out of the box). The model runs in a small FastAPI server, either on your own laptop or on a hosted service such as a Hugging Face Space.
 
 | Part | What it is |
 | --- | --- |
-| [`docs/index.html`](docs/index.html) | The whole web app in one file: recorder, comparison player and Strudel editor. |
+| [`docs/`](docs/) | The website: [home](docs/index.html), [demo](docs/demo/index.html) (recorder, comparison player, Strudel editor), [watch](docs/watch/index.html), [pipeline](docs/pipeline/index.html) and [docs](docs/docs/index.html). |
 | [`server/app.py`](server/app.py) | FastAPI server that runs the model. Endpoints: `/health`, `/reconstruct`. |
 | [`server/Dockerfile`](server/Dockerfile) | Container image for hosting the server online. |
 | [`server/start_demo.bat`](server/start_demo.bat) | One-click setup and start on Windows. |
@@ -153,7 +171,7 @@ uvicorn app:app --host 0.0.0.0 --port 7860
 
 ### 3. Open it
 
-Go to **http://localhost:7860** in Chrome or Edge. The status pill at the top right should say **model ready**.
+Go to **http://localhost:7860/demo/** in Chrome or Edge (the rest of the website is served too, from http://localhost:7860/). The status pill above the title should say **Model ready**.
 
 > [!TIP]
 > - Strudel and its drum samples load from the internet. Offline, the page switches to its built-in beat player automatically.
@@ -169,7 +187,7 @@ Host the page and the model server separately, then point one at the other.
 
 <br>
 
-Push the repository, then open *Settings → Pages → Deploy from a branch* and choose `main` / `docs`. The page appears at:
+The workflow in `.github/workflows/pages.yml` publishes `docs/` on every push to `main`. The site appears at:
 
 ```text
 https://<user>.github.io/<repo>/
@@ -197,10 +215,10 @@ https://<user>.github.io/<repo>/
 Open the page with the server address in the URL:
 
 ```text
-https://<user>.github.io/<repo>/?server=https://<user>-<space>.hf.space
+https://<user>.github.io/<repo>/demo/?server=https://<user>-<space>.hf.space
 ```
 
-or paste the address under **Settings** on the page; it is remembered for next time. An https page can also talk to a server on `http://localhost:7860` on the same computer, which is handy for testing.
+or paste the address under the settings button on the demo page; it is remembered for next time. An https page can also talk to a server on `http://localhost:7860` on the same computer, which is handy for testing.
 
 </details>
 

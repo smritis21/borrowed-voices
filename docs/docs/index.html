@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Borrowed Voices</title>
+<meta name="description" content="Run Borrowed Voices on a laptop, host it online, configure the model server and reproduce the RAVE models.">
+<meta name="theme-color" content="#fbefe9">
+<meta property="og:title" content="Docs · Borrowed Voices">
+<meta property="og:description" content="Run Borrowed Voices on a laptop, host it online, configure the model server and reproduce the RAVE models.">
+<meta property="og:image" content="https://smritis21.github.io/borrowed-voices/assets/banner.jpg">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="site-rule"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt=""><b>Borrowed Voices</b></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main"><a href="../">Home</a><a href="../demo/">Demo</a><a href="../watch/">Watch</a><a href="../pipeline/">Pipeline</a><a href="../docs/" aria-current=page>Docs</a><a class="ext" href="https://github.com/smritis21/borrowed-voices" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="eyebrow">Docs</span>
+    <h1>Run it, host it, <em>rebuild it.</em></h1>
+    <p class="lede">Everything you need to run the demo on a laptop, put it online, and reproduce the two models.</p>
+  </div>
+</section>
+<div class="wrap docs">
+  <aside class="toc" aria-label="On this page"><b>On this page</b>
+    <a href="#overview">Overview</a><a href="#quick-start">Quick start</a><a href="#windows">One-click on Windows</a><a href="#online">Run it online</a>
+    <a href="#config">Configuration</a><a href="#api">Server API</a><a href="#reproduce">Reproduce the models</a><a href="#results">Reading the results</a>
+    <a href="#limits">Good to know</a><a href="#credits">Credits and licences</a>
+  </aside>
+  <article class="prose">
+    <h2 id="overview">Overview</h2>
+    <p>Borrowed Voices has two parts. The <b>page</b> (<code>docs/</code>) is plain HTML that records audio, shows the comparison and runs Strudel. The <b>model server</b> runs the RAVE model and returns the remade audio.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Part</th><th>What it is</th></tr>
+      <tr><td><code>docs/</code></td><td>This website: home, demo, watch, pipeline and docs pages.</td></tr>
+      <tr><td><code>server/app.py</code></td><td>FastAPI server for laptops: <code>/health</code>, <code>/reconstruct</code>, and it serves the website too.</td></tr>
+      <tr><td><code>space/app.py</code></td><td>The Hugging Face Gradio Space the public site talks to.</td></tr>
+      <tr><td><code>server/Dockerfile</code></td><td>Container image to host the FastAPI server elsewhere.</td></tr>
+      <tr><td><code>tools/make_dummy_model.py</code></td><td>A stand-in model with RAVE's interface, for testing.</td></tr>
+    </table></div>
+
+    <h2 id="quick-start">Quick start</h2>
+    <p>The most reliable setup runs everything on one laptop, with no internet needed for the model.</p>
+    <h3>1. Export the model (once)</h3>
+    <p>In your RAVE v1 environment, export a non-cached TorchScript model and copy it into <code>server/models/</code>:</p>
+<pre><code>python export_rave.py --run /path/to/esc50_7day_run --fidelity 0.99 --name esc50_7day_099
+<span class="c"># produces rave_esc50_7day_099.ts</span></code></pre>
+    <div class="callout warn">Model files are large. GitHub rejects files over 100 MB, so keep them out of the repository or use Git LFS.</div>
+    <h3>2. Install and run</h3>
+<pre><code>cd server
+python -m venv .venv
+source .venv/bin/activate            <span class="c"># Windows: .venv\Scripts\activate</span>
+pip install -r requirements.txt
+export RAVE_MODEL=models/rave_esc50_7day_099.ts
+uvicorn app:app --host 0.0.0.0 --port 7860</code></pre>
+    <h3>3. Open it</h3>
+    <p>Go to <a href="http://localhost:7860/demo/">http://localhost:7860/demo/</a> in Chrome or Edge. The status pill should say <b>Model ready</b>. The rest of the site is served too, at <code>http://localhost:7860/</code>.</p>
+    <div class="callout">Strudel and its drum samples load from the internet. Offline, the demo switches to its built-in beat player. In a noisy room, use a headset or a close microphone.</div>
+    <p>No model yet? Create a stand-in with <code>python tools/make_dummy_model.py server/models/dummy.ts</code> and set <code>RAVE_MODEL=models/dummy.ts</code>.</p>
+
+    <h2 id="windows">One-click on Windows</h2>
+    <p>Double-click <code>server/start_demo.bat</code>. The first run creates a Python environment and installs everything, which takes a few minutes. After that it starts the server and opens the demo in your browser.</p>
+
+    <h2 id="online">Run it online</h2>
+    <h3>The website on GitHub Pages</h3>
+    <p>The workflow in <code>.github/workflows/pages.yml</code> publishes <code>docs/</code> on every push to <code>main</code>. The site lives at <a href="https://smritis21.github.io/borrowed-voices/">https://smritis21.github.io/borrowed-voices/</a>.</p>
+    <h3>The model on a Hugging Face Space</h3>
+    <ol>
+      <li>Create a Space. The public demo uses the Gradio app in <code>space/</code>; the Docker route uses <code>server/</code> and its <code>Dockerfile</code>.</li>
+      <li>Upload the model as <code>models/rave.ts</code> (Spaces store large files with Git LFS).</li>
+      <li>Optionally set <code>ALLOWED_ORIGINS=https://&lt;user&gt;.github.io</code>.</li>
+    </ol>
+    <h3>Connect them</h3>
+    <p>On GitHub Pages the demo uses the public Space automatically. To point it at another server, open the demo with <code>?server=https://&lt;user&gt;-&lt;space&gt;.hf.space</code>, or use the settings button next to the status pill; the address is remembered. An https page can also talk to <code>http://localhost:7860</code> on the same computer.</p>
+
+    <h2 id="config">Configuration</h2>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Variable</th><th>Default</th><th>Meaning</th></tr>
+      <tr><td><code>RAVE_MODEL</code></td><td><code>models/rave.ts</code></td><td>Exported TorchScript model</td></tr>
+      <tr><td><code>MAX_SECONDS</code></td><td><code>8</code></td><td>Longest clip accepted (the page records up to 4 s)</td></tr>
+      <tr><td><code>ALLOWED_ORIGINS</code></td><td><code>*</code></td><td>Web origins allowed to call the server</td></tr>
+      <tr><td><code>TORCH_THREADS</code></td><td><code>4</code></td><td>CPU threads for inference</td></tr>
+    </table></div>
+
+    <h2 id="api">Server API</h2>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Endpoint</th><th>Does</th></tr>
+      <tr><td><code>GET /health</code></td><td>Returns <code>ok</code>, the model name and its sample rate.</td></tr>
+      <tr><td><code>POST /reconstruct</code></td><td>Takes a WAV as form field <code>audio</code> and returns the RAVE version as WAV. Headers report processing time and sample rate.</td></tr>
+      <tr><td>Gradio <code>/rebuild_cpu</code></td><td>The same, on the Hugging Face Space, called through <code>@gradio/client</code>.</td></tr>
+    </table></div>
+
+    <h2 id="reproduce">Reproduce the models</h2>
+    <h3>Everyday sounds (the demo model)</h3>
+    <p>Trained with the original RAVE v1 code on Linux, Python 3.9 and PyTorch 1.11 with CUDA. Prepare ESC-50 into training (folds 1–4) and test (fold 5) sets, then train:</p>
+<pre><code>python prepare_esc50.py /path/to/ESC-50-master.zip /path/to/esc50_48k
+
+CUDA_VISIBLE_DEVICES=0 python -u train_rave.py \
+  --configuration default --name esc50_everyday \
+  --wav /path/to/esc50_48k/train --preprocessed /path/to/preprocessed \
+  --batch 8 --warmup 300000 --max-steps 3000000 --val-every 1000</code></pre>
+    <p>The final model reached 1,661,600 steps and was exported at fidelity 0.99. To build the 50 sample banks used in <i>A Day in the House</i>, run <code>build_strudel_library.py</code> with that model over the prepared data.</p>
+    <h3>Birdsong</h3>
+    <p>A RAVE v2 model trained on four species from BirdSet/Xeno-canto at 32 kHz, batch size 8, on an H100 GPU, and exported with <code>--no_pca</code>. Training and validation were split by source recording.</p>
+    <div class="callout rose">Results are not guaranteed to be bit-identical: training seeds and the resumed data order were not fully recorded.</div>
+
+    <h2 id="results">Reading the results</h2>
+    <ul>
+      <li><b>Spectral distance</b> is a multi-scale comparison of the original and remade spectrograms. Lower means a closer copy. It is a distance, not an accuracy percentage.</li>
+      <li><b>Compare within a branch.</b> Bird and everyday scores use different sample rates, models, exports and STFT sizes.</li>
+      <li><b>Listening notes are descriptive</b>, not results from a controlled listening study.</li>
+    </ul>
+
+    <h2 id="limits">Good to know</h2>
+    <ul>
+      <li><b>Record, then convert.</b> The demo captures a short clip and transforms it; it does not stream in real time.</li>
+      <li><b>Nothing is stored.</b> Audio is processed in memory and discarded.</li>
+      <li><b>Repeatable.</b> RAVE's output varies by nature; the server fixes the random seed (42) per request.</li>
+      <li><b>Browsers.</b> Recording works best in Chrome and Edge.</li>
+    </ul>
+
+    <h2 id="credits">Credits and licences</h2>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Component</th><th>Licence</th><th>Reference</th></tr>
+      <tr><td><a href="https://github.com/acids-ircam/RAVE">RAVE</a></td><td>CC BY-NC 4.0</td><td>Caillon &amp; Esling, 2021 · arXiv:2111.05011</td></tr>
+      <tr><td><a href="https://github.com/karolpiczak/ESC-50">ESC-50</a></td><td>CC BY-NC</td><td>Piczak, 2015</td></tr>
+      <tr><td>BirdSet / Xeno-canto</td><td>Per recording</td><td>Rauch et al., 2025</td></tr>
+      <tr><td><a href="https://strudel.cc">Strudel</a></td><td>AGPL-3.0</td><td>Loaded from its CDN</td></tr>
+    </table></div>
+    <p>Because the models are trained on non-commercial data with RAVE, Borrowed Voices is for non-commercial use only.</p>
+    <p><b>Team.</b> Smriti Sridhar built the everyday-sound model, the sample library, the Strudel composition and this website. Juan Sebastián Meléndez G. built the birdsong model, its evaluation and the latent blends.</p>
+  </article>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""><b>Borrowed Voices</b></a>
+      <p style="margin:10px 0 0">The machine borrows your sound, and gives it back as music.<br>By Smriti Sridhar &amp; Juan Sebastián Meléndez G.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../demo/">Demo</a><a href="../watch/">Watch</a><a href="../pipeline/">Pipeline</a><a href="../docs/">Docs</a><a href="https://github.com/smritis21/borrowed-voices" target="_blank" rel="noopener">Source on GitHub ↗</a></nav>
+    <div class="credits">RAVE: Caillon &amp; Esling, 2021 (CC BY-NC 4.0) · ESC-50: Piczak, 2015 (CC BY-NC) · BirdSet: Rauch et al., 2025 · Strudel (AGPL-3.0). Non-commercial project. Banner artwork is illustrative.</div>
+  </div>
+</footer>
+<script>
+(() => { const b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
+  if (b) b.onclick = () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); }; })();
+</script>
+<script>
+(() => { const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.prose h2[id]').forEach((h) => io.observe(h)); })();
+</script>
+</body>
+</html>

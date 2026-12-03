@@ -148,12 +148,10 @@ def reconstruct(audio: UploadFile = File(...), seed: int = 42):
     )
 
 
-# Serve the web page as well, so on poster day one command runs everything:
-# open http://localhost:7860 in the browser.
+# Serve the whole website as well, so one command runs everything:
+# open http://localhost:7860/demo/ in the browser (the home page is at /).
+# The API routes above are registered first, so they take priority.
 DOCS = HERE.parent / "docs"
 if DOCS.exists():
-    @app.get("/")
-    def index():
-        return FileResponse(DOCS / "index.html")
-
     app.mount("/static", StaticFiles(directory=DOCS), name="static")
+    app.mount("/", StaticFiles(directory=DOCS, html=True), name="site")

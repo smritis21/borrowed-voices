@@ -32,7 +32,7 @@ if not exist "models\rave.ts" (
 )
 
 echo [3/3] Starting the RAVE server - keep this window open during the demo.
-echo The demo opens at http://localhost:7860 in a few seconds.
-start "" cmd /c "timeout /t 8 >nul & start http://localhost:7860"
+echo The demo opens at http://localhost:7860/demo/ in a few seconds.
+start "" cmd /c "timeout /t 8 >nul & start http://localhost:7860/demo/"
 ".venv\Scripts\python.exe" -m uvicorn app:app --host 127.0.0.1 --port 7860
 pause

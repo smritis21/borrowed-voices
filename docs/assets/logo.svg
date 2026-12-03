@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Borrowed Voices">
+  <defs>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf1ea"/><stop offset="1" stop-color="#f6dfe0"/>
+    </linearGradient>
+    <linearGradient id="lg-body" x1="0.2" y1="0.1" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffb35c"/><stop offset="0.55" stop-color="#f06a2b"/><stop offset="1" stop-color="#d9442a"/>
+    </linearGradient>
+    <linearGradient id="lg-wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0532a"/><stop offset="1" stop-color="#a8352b"/>
+    </linearGradient>
+    <linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e2f17"/><stop offset="0.4" stop-color="#9b2f4c"/>
+      <stop offset="0.75" stop-color="#6b3f68"/><stop offset="1" stop-color="#1f6470"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#lg-bg)"/>
+  <circle cx="64" cy="64" r="60" fill="none" stroke="url(#lg-ring)" stroke-width="5"/>
+  <!-- sound arcs from the beak -->
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M90 44 q7 6 0 12" stroke="#9b2f4c"/>
+    <path d="M97 38 q12 12 0 24" stroke="#6b3f68"/>
+    <path d="M104 32 q16 18 0 36" stroke="#1f6470"/>
+  </g>
+  <g transform="translate(-8 6)">
+  <!-- tail -->
+  <path d="M40 78 L24 89 L30 80 L23 77 L38 70 Z" fill="#c7402b"/>
+  <!-- body -->
+  <path d="M34 74 C30 54 44 38 62 38 C72 38 80 44 82 52 C84 62 80 76 68 84 C58 90 40 88 34 74 Z" fill="url(#lg-body)"/>
+  <!-- belly -->
+  <path d="M60 84 C72 80 80 70 80 60 C78 72 70 82 58 86 Z" fill="#ffe1bf" opacity=".85"/>
+  <!-- wing -->
+  <path d="M42 62 C50 50 66 52 70 62 C64 74 50 78 40 76 C38 70 39 66 42 62 Z" fill="url(#lg-wing)"/>
+  <path d="M48 66 C54 62 60 62 64 64 M46 71 C52 69 58 68 62 69" stroke="#ffcf9e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+  <!-- open beak -->
+  <path d="M78 47 L92 42 L82 51 Z" fill="#f4b23c"/>
+  <path d="M80 52 L91 52 L80 55 Z" fill="#e0952a"/>
+  <!-- eye + cheek -->
+  <circle cx="72" cy="48" r="4.2" fill="#2a1712"/>
+  <circle cx="73.4" cy="46.6" r="1.4" fill="#fff"/>
+  <ellipse cx="70" cy="58" rx="4" ry="2.6" fill="#ff8fa3" opacity=".55"/>
+  <!-- feet -->
+  <path d="M56 87 v7 M64 86 v8" stroke="#6e2f17" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

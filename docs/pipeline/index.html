@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline · Borrowed Voices</title>
+<meta name="description" content="Follow a sound through Borrowed Voices: record, prepare, encode, decode and play, plus the two RAVE models behind it.">
+<meta name="theme-color" content="#fbefe9">
+<meta property="og:title" content="Pipeline · Borrowed Voices">
+<meta property="og:description" content="Follow a sound through Borrowed Voices: record, prepare, encode, decode and play, plus the two RAVE models behind it.">
+<meta property="og:image" content="https://smritis21.github.io/borrowed-voices/assets/banner.jpg">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="site-rule"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt=""><b>Borrowed Voices</b></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main"><a href="../">Home</a><a href="../demo/">Demo</a><a href="../watch/">Watch</a><a href="../pipeline/" aria-current=page>Pipeline</a><a href="../docs/">Docs</a><a class="ext" href="https://github.com/smritis21/borrowed-voices" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Pipeline</span>
+    <h1>Follow a sound <em>through every stage.</em></h1>
+    <p class="lede">From a few seconds of audio to a loop in a live-coded beat, and the models and data behind it.</p>
+    <div class="btns"><a class="btn rose" href="#listen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Hear what RAVE keeps</a></div>
+    <nav class="anchors" aria-label="Stages">
+      <a href="#record"><span>01</span>Record</a><a href="#prepare"><span>02</span>Prepare</a><a href="#encode"><span>03</span>Encode</a>
+      <a href="#decode"><span>04</span>Decode</a><a href="#play"><span>05</span>Play</a><a href="#models"><span>+</span>The models</a>
+    </nav>
+  </div>
+</section>
+
+<section class="block" id="listen">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="num">Listen and compare</span><h2>What RAVE <em>keeps and loses.</em></h2></div>
+      <div class="tabs" role="tablist" aria-label="Example"><button role="tab" aria-selected="true" data-ex="bird">Blackbird</button><button role="tab" aria-selected="false" data-ex="pig">Pig</button></div></div>
+    <div class="card">
+      <div class="wipe" id="wipe" aria-label="Drag to compare the original and RAVE spectrograms">
+        <img id="wR" src="../assets/img/bird_rave.jpg" alt="RAVE reconstruction spectrogram">
+        <div class="over" id="wOver" style="width:50%"><img id="wO" src="../assets/img/bird_orig.jpg" alt="Original recording spectrogram"></div>
+        <div class="handle" id="wH" style="left:50%"></div>
+        <span class="lab l">Original</span><span class="lab r">RAVE</span>
+      </div>
+      <input type="range" class="a sr" id="wRange" min="0" max="100" value="50" aria-label="Comparison position">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:14px">
+        <div>
+          <h3 id="exTitle" style="margin:0;color:var(--teal)">Birdsong · European blackbird</h3>
+          <p class="small muted" id="exMeta" style="margin:2px 0 0">BirdSet · 4 species · RAVE v2 · 32 kHz · 1–7 kHz shown</p>
+          <p style="margin:6px 0 0;font-family:var(--serif);font-style:italic" id="exNote">The melody's main contour survives; fine detail blurs.</p>
+        </div>
+        <div class="audio-row" style="margin:0">
+          <button class="pbtn" data-a="orig"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Original</button>
+          <button class="pbtn" data-a="rave"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> RAVE version</button>
+        </div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Drag across the picture. A spectrogram shows pitch (up) over time (right); darker means louder.</p>
+  </div>
+</section>
+
+<section class="block" id="blend">
+  <div class="wrap blend">
+    <div>
+      <span class="num">Latent space</span>
+      <h2>Blend two birds, <em>not two recordings.</em></h2>
+      <p>We encode a blackbird and a nightingale into the model's code, mix the two codes, and decode the mix. Each step is one new sound, not two sounds played at once.</p>
+      <p class="formula">z(α) = (1 − α) · z<sub>blackbird</sub> + α · z<sub>nightingale</sub></p>
+    </div>
+    <div class="card">
+      <div class="dots" role="group" aria-label="Choose a blend">
+        <button aria-pressed="true" data-i="0" style="background:#1f6470" aria-label="alpha 0, blackbird"></button>
+        <button aria-pressed="false" data-i="1" style="background:#2f5a6e" aria-label="alpha 0.25"></button>
+        <button aria-pressed="false" data-i="2" style="background:#454f6e" aria-label="alpha 0.5"></button>
+        <button aria-pressed="false" data-i="3" style="background:#5a456b" aria-label="alpha 0.75"></button>
+        <button aria-pressed="false" data-i="4" style="background:#7a2f6a" aria-label="alpha 1, nightingale"></button>
+      </div>
+      <div class="alpha"><span>α=0</span><span>α=.25</span><span>α=.5</span><span>α=.75</span><span>α=1</span></div>
+      <div class="ends"><span>blackbird</span><span>nightingale</span></div>
+      <canvas class="osc" id="osc" width="1000" height="240" style="margin-top:14px" aria-hidden="true"></canvas>
+      <div class="audio-row"><button class="pbtn" id="blendPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play α = <span id="aLab">0</span></button><span class="small muted" style="align-self:center">Real RAVE output · 12 s each</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:30px">
+  <div class="wrap">
+    <div class="stage" id="record">
+      <div class="side"><div class="bignum">01</div><span class="eyebrow">Record</span></div>
+      <div><h2>Make a <em>short, clear sound.</em></h2>
+        <p>The demo records up to four seconds from your microphone, or takes an uploaded file. No microphone? Built-in knock, clap and typing sounds are synthesised on the spot.</p>
+        <div class="what"><div><b>What you do</b>Tap record, knock on the table, tap stop.</div><div><b>What happens</b>The browser trims silence and packs the clip as a WAV file.</div></div></div>
+    </div>
+    <div class="stage" id="prepare">
+      <div class="side"><div class="bignum">02</div><span class="eyebrow">Prepare</span></div>
+      <div><h2>Match what <em>the model heard in training.</em></h2>
+        <p>The server mixes the clip to mono and resamples it to 48 kHz, the rate of our everyday-sound model, then pads it to a multiple of 2,048 samples, RAVE's frame size.</p>
+        <div class="what"><div><b>Input</b>Any WAV up to 8 seconds.</div><div><b>Output</b>Mono, 48 kHz, frame-aligned audio.</div></div></div>
+    </div>
+    <div class="stage" id="encode">
+      <div class="side"><div class="bignum">03</div><span class="eyebrow">Encode</span></div>
+      <div><h2>Squeeze it into <em>a short code.</em></h2>
+        <p>RAVE is a variational autoencoder. Its encoder turns every 2,048 samples into a handful of numbers, a latent code. Our export keeps only the dimensions that explain 99% of the variance, so the code is tiny compared with the audio.</p>
+        <div class="what"><div><b>In plain words</b>The model writes your sound down as a recipe.</div><div><b>In numbers</b>Fidelity 0.99; on speech our reproduction needed 16 of 128 dimensions.</div></div></div>
+    </div>
+    <div class="stage" id="decode">
+      <div class="side"><div class="bignum">04</div><span class="eyebrow">Decode</span></div>
+      <div><h2>Rebuild it <em>from what it learned.</em></h2>
+        <p>The decoder cooks the recipe again, but only with ingredients it learned from its training sounds. That is why a remake keeps the rhythm and outline of your sound while its texture takes on the model's "accent".</p>
+        <div class="what"><div><b>Kept</b>Timing, loudness shape, the main pitch contour.</div><div><b>Redrawn</b>Fine texture, fast high notes, noise.</div></div></div>
+    </div>
+    <div class="stage" id="play">
+      <div class="side"><div class="bignum">05</div><span class="eyebrow">Play</span></div>
+      <div><h2>Loop it <em>into a beat.</em></h2>
+        <p>The remake is loaded into <a href="https://strudel.cc" target="_blank" rel="noopener">Strudel</a> as a sample called <code>rave</code>, with your original as <code>orig</code>. Pick House, Hip-hop or Ambient and edit the code while it plays. Offline, a built-in beat player takes over.</p>
+        <pre style="background:#2a1c1e;color:#f6e7e1;border-radius:14px;padding:16px 18px;overflow:auto;font-family:var(--mono);font-size:13.5px;margin:16px 0 0">setcps(116/60/4)
+$: s("bd*4").gain(.9)
+$: s("rave ~ [~ rave] ~").speed("&lt;1 1 .5 2&gt;").room(.3)   <span style="color:#c9a59b">// your remade sound</span>
+$: s("~ ~ orig ~").gain(.5).delay(.25)                  <span style="color:#c9a59b">// the original, quietly</span></pre>
+        <div class="btns"><a class="btn primary" href="../demo/">Try it with your own sound <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="models">
+  <div class="wrap">
+    <span class="num">Behind the demo</span>
+    <h2>Two models, <em>two kinds of sound.</em></h2>
+    <p class="lede" style="margin-bottom:22px">We trained one RAVE model on birdsong and another on 50 categories of everyday sound. The demo uses the everyday-sound model.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th></th><th>Birdsong</th><th>Everyday sounds</th></tr>
+      <tr><td>Dataset</td><td>BirdSet / Xeno-canto: blackbird, nightingale, robin, wren</td><td>ESC-50: 50 categories × 40 clips</td></tr>
+      <tr><td>Train / held-out</td><td class="n">2,190 / 250</td><td class="n">1,600 / 400</td></tr>
+      <tr><td>Sample rate</td><td class="n">32 kHz</td><td class="n">48 kHz</td></tr>
+      <tr><td>Model</td><td>RAVE v2, trained on an H100 GPU</td><td>RAVE v1, 1,661,600 steps</td></tr>
+      <tr><td>Export</td><td><code>--no_pca</code></td><td>fidelity 0.99, non-cached</td></tr>
+      <tr><td>Evaluated clips</td><td>50, by species</td><td>50, one per category</td></tr>
+      <tr><td><b>Mean spectral distance</b></td><td class="n"><b>5.233 ± 0.737</b></td><td class="n"><b>11.06</b></td></tr>
+    </table></div>
+    <p class="small muted" style="margin-top:12px">Lower spectral distance means a closer copy. The two branches use different STFT settings, so compare within a branch, not across. Our starting point was a reproduction of RAVE v1 on VCTK speech (3M steps).</p>
+    <div class="btns"><a class="btn" href="../docs/#reproduce">How to reproduce the models</a><a class="btn" href="../watch/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch the pitch</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt=""><b>Borrowed Voices</b></a>
+      <p style="margin:10px 0 0">The machine borrows your sound, and gives it back as music.<br>By Smriti Sridhar &amp; Juan Sebastián Meléndez G.</p>
+    </div>
+    <nav aria-label="Footer"><a href="../demo/">Demo</a><a href="../watch/">Watch</a><a href="../pipeline/">Pipeline</a><a href="../docs/">Docs</a><a href="https://github.com/smritis21/borrowed-voices" target="_blank" rel="noopener">Source on GitHub ↗</a></nav>
+    <div class="credits">RAVE: Caillon &amp; Esling, 2021 (CC BY-NC 4.0) · ESC-50: Piczak, 2015 (CC BY-NC) · BirdSet: Rauch et al., 2025 · Strudel (AGPL-3.0). Non-commercial project. Banner artwork is illustrative.</div>
+  </div>
+</footer>
+<script>
+(() => { const b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
+  if (b) b.onclick = () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); }; })();
+</script>
+<script>
+(() => {
+  'use strict';
+  const EX = {
+    bird: { o: '../assets/img/bird_orig.jpg', r: '../assets/img/bird_rave.jpg', ao: '../assets/media/bird_orig.mp3', ar: '../assets/media/bird_rave.mp3',
+      t: 'Birdsong · European blackbird', m: 'BirdSet · 4 species · RAVE v2 · 32 kHz · 1–7 kHz shown', n: "The melody's main contour survives; fine detail blurs.", c: 'var(--teal)' },
+    pig: { o: '../assets/img/pig_orig.jpg', r: '../assets/img/pig_rave.jpg', ao: '../assets/media/pig_orig.mp3', ar: '../assets/media/pig_rave.mp3',
+      t: 'Everyday sounds · pig', m: 'ESC-50 · 50 categories · RAVE v1 · 48 kHz · 0–8 kHz shown', n: 'The rhythm of the grunts survives; their texture is redrawn.', c: 'var(--plum)' }
+  };
+  const $ = (id) => document.getElementById(id);
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  let cur = 'bird', audio = new Audio(), playingBtn = null;
+  function stopAll() { audio.pause(); if (playingBtn) { playingBtn.classList.remove('on'); playingBtn.innerHTML = playingBtn.dataset.html; playingBtn = null; } }
+  function playUrl(btn, url) {
+    const same = playingBtn === btn; stopAll(); if (same) return;
+    audio = new Audio(url); audio.play().catch(() => {});
+    btn.dataset.html ||= btn.innerHTML; btn.classList.add('on'); btn.innerHTML = STOP + btn.textContent.trim().replace(/^/, ' ');
+    playingBtn = btn; audio.onended = stopAll;
+  }
+  // wipe
+  const wipe = $('wipe'), over = $('wOver'), h = $('wH'), oImg = $('wO');
+  function size() { oImg.style.width = wipe.clientWidth + 'px'; }
+  function setPos(p) { p = Math.max(0, Math.min(100, p)); over.style.width = p + '%'; h.style.left = p + '%'; $('wRange').value = p; }
+  new ResizeObserver(size).observe(wipe);
+  let drag = false;
+  const at = (e) => setPos(((e.clientX - wipe.getBoundingClientRect().left) / wipe.clientWidth) * 100);
+  wipe.addEventListener('pointerdown', (e) => { drag = true; wipe.setPointerCapture(e.pointerId); at(e); });
+  wipe.addEventListener('pointermove', (e) => drag && at(e));
+  wipe.addEventListener('pointerup', () => drag = false);
+  $('wRange').oninput = (e) => setPos(+e.target.value);
+  wipe.tabIndex = 0;
+  wipe.onkeydown = (e) => { if (e.key === 'ArrowLeft') setPos(+$('wRange').value - 5); if (e.key === 'ArrowRight') setPos(+$('wRange').value + 5); };
+  document.querySelectorAll('[data-ex]').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('[data-ex]').forEach((x) => x.setAttribute('aria-selected', 'false')); b.setAttribute('aria-selected', 'true');
+    cur = b.dataset.ex; const e = EX[cur]; stopAll();
+    $('wR').src = e.r; oImg.src = e.o; $('exTitle').textContent = e.t; $('exTitle').style.color = e.c; $('exMeta').textContent = e.m; $('exNote').textContent = e.n;
+  });
+  document.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => playUrl(b, b.dataset.a === 'orig' ? EX[cur].ao : EX[cur].ar));
+  // blend
+  const AL = ['0', '0.25', '0.5', '0.75', '1'], FILES = ['0.00', '0.25', '0.50', '0.75', '1.00'];
+  const COLORS = ['#1f6470', '#2f5a6e', '#454f6e', '#5a456b', '#7a2f6a'];
+  let ai = 0, ctx = null; const cache = {};
+  const osc = $('osc'), g = osc.getContext('2d');
+  async function peaks(i) {
+    if (cache[i]) return cache[i];
+    try {
+      ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+      const buf = await ctx.decodeAudioData(await (await fetch('../assets/media/blend_' + FILES[i] + '.mp3')).arrayBuffer());
+      const d = buf.getChannelData(0), n = 220, step = Math.floor(d.length / n), out = [];
+      let mx = 1e-6;
+      for (let b = 0; b < n; b++) { let m = 0; for (let k = b * step; k < (b + 1) * step; k++) m = Math.max(m, Math.abs(d[k])); out.push(m); mx = Math.max(mx, m); }
+      return (cache[i] = out.map((v) => v / mx));
+    } catch (e) { return null; }
+  }
+  async function draw(i) {
+    const p = await peaks(i); g.clearRect(0, 0, osc.width, osc.height);
+    if (!p) { g.fillStyle = '#7f6c69'; g.font = '28px Inter, sans-serif'; g.fillText('Waveform appears when served over http(s)', 30, 130); return; }
+    const W = osc.width, H = osc.height, bw = W / p.length; g.fillStyle = COLORS[i];
+    p.forEach((v, b) => { const hh = Math.max(3, v * H * .86); g.fillRect(b * bw + bw * .2, (H - hh) / 2, bw * .6, hh); });
+  }
+  function choose(i) {
+    ai = i; document.querySelectorAll('.dots button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.i == i));
+    $('aLab').textContent = AL[i]; draw(i);
+    if (playingBtn === $('blendPlay')) { stopAll(); playUrl($('blendPlay'), '../assets/media/blend_' + FILES[i] + '.mp3'); }
+  }
+  document.querySelectorAll('.dots button').forEach((b) => b.onclick = () => choose(+b.dataset.i));
+  $('blendPlay').onclick = () => playUrl($('blendPlay'), '../assets/media/blend_' + FILES[ai] + '.mp3');
+  $('blendPlay').dataset.html = $('blendPlay').innerHTML;
+  // keep the alpha label live inside the stored button html
+  const lab = $('aLab'); const relabel = () => { $('blendPlay').dataset.html = PLAY + ' Play α = <span id="aLab">' + lab.textContent + '</span>'; };
+  new MutationObserver(relabel).observe(lab, { childList: true });
+  draw(0);
+})();
+</script>
+</body>
+</html>
